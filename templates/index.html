@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+
+  <div class="hero-content max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
+    <div class="max-w-3xl">
+
+      <!-- Headline -->
+      <h1 class="rv d1">
+        We Build Software<br>
+        That <span class="grad">Grows</span><br>
+        Your Business.
+      </h1>
+
+      <!-- Sub -->
+      <p class="hero-sub mt-6 rv d2">
+        ROJEX Labs Technologies is a software engineering company helping Nigerian businesses grow through premium websites, AI, automation, and custom digital products.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4 mt-10 rv d3">
+        <a href="{% url 'contact' %}"   class="btn-p">Book a Free Consultation →</a>
+        <a href="{% url 'portfolio' %}" class="btn-s">View Our Work</a>
+      </div>
+
+      <!-- Trust numbers -->
+      <div class="flex flex-wrap items-center gap-6 mt-12 rv d4">
+        <div style="width:1px;height:32px;background:var(--nb);"></div>
+        <div>
+          <div class="counter" data-target="50" data-suffix="+" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;line-height:1;">0</div>
+          <div style="font-size:12px;color:var(--t3);margin-top:2px;">Projects</div>
+        </div>
+        <div style="width:1px;height:32px;background:var(--nb);"></div>
+        <div>
+          <div class="counter" data-target="98" data-suffix="%" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;line-height:1;">0</div>
+          <div style="font-size:12px;color:var(--t3);margin-top:2px;">Satisfaction</div>
+        </div>
+        <div style="width:1px;height:32px;background:var(--nb);"></div>
+        <div>
+          <div class="counter" data-target="5" data-suffix="+" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;line-height:1;">0</div>
+          <div style="font-size:12px;color:var(--t3);margin-top:2px;">Yrs Experience</div>
+        </div>
+        <div style="width:1px;height:32px;background:var(--nb);"></div>
+      </div>
+    </div>
+
+    <!-- Floating card (desktop only) -->
+    <div class="hidden lg:block" style="position:absolute;right:5%;top:32%;">
+      <div class="glass flt" style="border-radius:20px;padding:20px 24px;min-width:220px;">
+        <div style="font-size:12px;color:var(--t3);margin-bottom:4px;">Latest Project</div>
+        <div style="font-weight:600;font-size:14px;">E-Commerce Platform</div>
+        <div style="font-size:12px;color:var(--green);margin-top:4px;">✓ Launched &amp; Live</div>
+      </div>
+      <div class="glass flt2" style="border-radius:20px;padding:20px 24px;min-width:200px;margin-top:16px;margin-left:40px;">
+        <div style="font-size:12px;color:var(--t3);margin-bottom:4px;">Performance</div>
+        <div style="font-weight:600;font-size:14px;">98 Lighthouse Score</div>
+        <div style="display:flex;gap:4px;margin-top:8px;">
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--green);"></div>
+          <div style="width:6px;height:4px;border-radius:2px;background:rgba(0,200,150,0.3);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;">
+    <span style="font-size:11px;color:var(--t3);letter-spacing:1px;">SCROLL</span>
+    <div style="width:1px;height:36px;background:linear-gradient(to bottom,var(--blue),transparent);animation:flt 2s ease-in-out infinite;"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" style="padding:100px 0;background:var(--nm);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <div class="sec-tag rv" style="justify-content:center;">Services</div>
+      <h2 class="sec-h rv d1">Everything You Need<br>to <span class="grad">Thrive Digitally</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="card rv" style="padding:28px;">
+        <div class="icon-box mb-4" style="background:rgba(37,99,235,0.12);">🌐</div>
+        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Corporate Websites</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Fast, conversion-optimised websites built for SEO, performance, and brand credibility.</p>
+        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:var(--blue-b);text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d1" style="padding:28px;">
+        <div class="icon-box mb-4" style="background:rgba(0,200,150,0.12);">🛒</div>
+        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">E-Commerce</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Full online stores with Paystack / Flutterwave, inventory management, and analytics.</p>
+        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:var(--green);text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d2" style="padding:28px;">
+        <div class="icon-box mb-4" style="background:rgba(245,158,11,0.12);">🤖</div>
+        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">AI Solutions</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Chatbots, predictive analytics, and AI-powered automation built into your workflow.</p>
+        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#F59E0B;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d3" style="padding:28px;">
+        <div class="icon-box mb-4" style="background:rgba(139,92,246,0.12);">⚙️</div>
+        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Business Automation</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Automate invoicing, reporting, communication, and operations — save 20+ hours a week.</p>
+        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#8B5CF6;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d4" style="padding:28px;">
+        <div class="icon-box mb-4" style="background:rgba(236,72,153,0.12);">📱</div>
+        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Mobile Apps</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">iOS and Android apps with native performance, elegant UI, and tight backend integration.</p>
+        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#EC4899;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d5" style="padding:28px;">
+        <div class="icon-box mb-4" style="background:rgba(20,184,166,0.12);">☁️</div>
+        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Cloud &amp; APIs</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Scalable cloud infrastructure and REST APIs that power your digital products at any scale.</p>
+        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#14B8A6;text-decoration:none;">Get started →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS STRIP
+     ============================================================ -->
+<section style="padding:60px 0;background:var(--navy);border-top:1px solid var(--nb);border-bottom:1px solid var(--nb);">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center rv">
+      <div>
+        <div class="stat-n grad counter" data-target="50" data-suffix="+">0</div>
+        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-n grad counter" data-target="98" data-suffix="%">0</div>
+        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-n grad counter" data-target="5" data-suffix="+">0</div>
+        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-n grad counter" data-target="10" data-suffix="+">0</div>
+        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Industries Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section style="padding:100px 0;background:var(--nm);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <div class="sec-tag rv" style="justify-content:center;">Testimonials</div>
+      <h2 class="sec-h rv d1">What Our Clients<br><span class="grad">Say About Us</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {% for t in testimonials %}
+      <div class="tcard rv{% if not forloop.first %} d{{ forloop.counter0 }}{% endif %}">
+        <div class="stars" style="font-size:15px;margin-bottom:14px;">{{ t.stars }}</div>
+        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">"{{ t.quote }}"</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:{{ t.avatar_bg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white;flex-shrink:0;">{{ t.initials }}</div>
+          <div>
+            <div style="font-weight:700;font-size:13px;">{{ t.name }}</div>
+            <div style="font-size:12px;color:var(--t3);">{{ t.role }}</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p style="color:var(--t3);grid-column:1/-1;text-align:center;">No testimonials yet.</p>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-10 rv">
+      <a href="{% url 'portfolio' %}" class="btn-s">See All Our Work →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section style="padding:80px 0;background:var(--navy);">
+  <div class="max-w-4xl mx-auto px-6 text-center rv">
+    <h2 class="sec-h" style="margin-bottom:16px;">Ready to <span class="grad">Get Started?</span></h2>
+    <p class="sec-sub mx-auto" style="margin-bottom:36px;">Book a free 30-minute consultation. No commitment, no pressure — just an honest conversation about growing your business.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="{% url 'contact' %}" class="btn-p">Book a Free Consultation →</a>
+      <a href="{% url 'pricing' %}" class="btn-s">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

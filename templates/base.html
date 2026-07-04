@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}ROJEX Labs Technologies — Engineering the Future of Business{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}ROJEX Labs Technologies helps businesses grow through software engineering, AI, automation, and digital innovation.{% endblock %}">
+<meta name="keywords" content="software engineering Nigeria, web development Lagos, AI solutions Nigeria, business automation, ROJEX Labs">
+<meta property="og:title" content="{% block og_title %}ROJEX Labs Technologies — Engineering the Future of Business{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Premium software engineering company helping businesses grow through websites, AI, automation, and digital innovation.{% endblock %}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D1A2D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{rblue:'#2563EB',rgreen:'#00C896',rnavy:'#0D1A2D'},fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']}}}}</script>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img src="{% static 'rojex_dark.png' %}"  alt="ROJEX Labs" class="loader-logo loader-logo-dark">
+  <img src="{% static 'rojex_light.png' %}" alt="ROJEX Labs" class="loader-logo loader-logo-light">
+  <div class="lbar"><div class="lprog"></div></div>
+  <p style="font-size:13px;color:var(--t3);letter-spacing:1px;">Engineering the Future</p>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="{% url 'home' %}">
+      <img src="{% static 'rojex_dark.png' %}" alt="ROJEX Labs Technologies" style="height:36px;object-fit:contain;" data-logo data-logo-dark="{% static 'rojex_dark.png' %}" data-logo-light="{% static 'rojex_light.png' %}">
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="{% url 'home' %}"      class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+      <a href="{% url 'about' %}"     class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+      <a href="{% url 'home' %}#services" class="nav-link">Services</a>
+      <a href="{% url 'portfolio' %}" class="nav-link {% if request.resolver_match.url_name == 'portfolio' %}active{% endif %}">Portfolio</a>
+      <a href="{% url 'pricing' %}"   class="nav-link {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}">Pricing</a>
+      <a href="{% url 'contact' %}"   class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+      <a href="{% url 'contact' %}" class="btn-p hidden lg:inline-flex" style="padding:10px 22px;font-size:14px;">Book a Call →</a>
+      <button class="lg:hidden theme-btn" id="menu-btn" aria-label="Menu" style="font-size:20px;">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mmenu">
+  <div class="flex flex-col gap-4">
+    <a href="{% url 'home' %}"      class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Home</a>
+    <a href="{% url 'about' %}"     class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">About</a>
+    <a href="{% url 'home' %}#services" class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Services</a>
+    <a href="{% url 'portfolio' %}" class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Portfolio</a>
+    <a href="{% url 'pricing' %}"   class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Pricing</a>
+    <a href="{% url 'contact' %}"   class="nav-link text-base py-2">Contact</a>
+    <a href="{% url 'contact' %}"   class="btn-p mt-2 justify-center">Book a Free Consultation →</a>
+  </div>
+</div>
+
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer style="padding:80px 0 0;background:var(--nm);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16">
+      <div class="lg:col-span-1">
+        <img src="{% static 'rojex_dark.png' %}" alt="ROJEX Labs Technologies" style="height:40px;object-fit:contain;margin-bottom:16px;" data-logo data-logo-dark="{% static 'rojex_dark.png' %}" data-logo-light="{% static 'rojex_light.png' %}">
+        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">Engineering the Future of Business. Premium software solutions for SMEs, corporates, and government across Nigeria and Africa.</p>
+        <div style="display:flex;gap:10px;">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">IG</a>
+          <a href="#" class="social-btn">FB</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-weight:700;font-size:14px;margin-bottom:20px;">Company</h4>
+        <a href="{% url 'home' %}"      class="foot-link">Home</a>
+        <a href="{% url 'about' %}"     class="foot-link">About Us</a>
+        <a href="{% url 'portfolio' %}" class="foot-link">Portfolio</a>
+        <a href="{% url 'pricing' %}"   class="foot-link">Pricing</a>
+        <a href="{% url 'contact' %}"   class="foot-link">Contact</a>
+      </div>
+      <div>
+        <h4 style="font-weight:700;font-size:14px;margin-bottom:20px;">Services</h4>
+        <a href="{% url 'home' %}#services" class="foot-link">Corporate Websites</a>
+        <a href="{% url 'home' %}#services" class="foot-link">E-Commerce</a>
+        <a href="{% url 'home' %}#services" class="foot-link">Mobile Apps</a>
+        <a href="{% url 'home' %}#services" class="foot-link">AI Solutions</a>
+        <a href="{% url 'home' %}#services" class="foot-link">Business Automation</a>
+      </div>
+      <div>
+        <h4 style="font-weight:700;font-size:14px;margin-bottom:20px;">Stay Updated</h4>
+        <p style="font-size:14px;color:var(--t2);line-height:1.6;margin-bottom:16px;">Monthly tech insights and business growth tips.</p>
+        <form onsubmit="handleNewsletter(event)" style="display:flex;flex-direction:column;gap:10px;">
+          <input class="finput" type="email" placeholder="your@email.com" required style="font-size:14px;">
+          <button type="submit" class="btn-p" style="justify-content:center;padding:12px 20px;font-size:14px;">Subscribe →</button>
+        </form>
+        <p style="font-size:12px;color:var(--t3);margin-top:10px;">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--nb);padding:24px 0;display:flex;flex-direction:column;gap:12px;" class="md:flex-row md:items-center md:justify-between">
+      <p style="font-size:13px;color:var(--t3);">© 2025 ROJEX Labs Technologies. All rights reserved.</p>
+      <div style="display:flex;gap:20px;">
+        <a href="#" class="foot-link" style="font-size:13px;">Privacy Policy</a>
+        <a href="#" class="foot-link" style="font-size:13px;">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

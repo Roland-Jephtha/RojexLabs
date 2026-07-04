@@ -1,0 +1,23 @@
+# Environment
+.env
+*.env
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Vercel
+.vercel/
+
+# IDE
+.vscode/
+.idea/
+*.swp
