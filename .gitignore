@@ -1,7 +1,6 @@
 # Environment
 .env
 *.env
-
 # Django
 db.sqlite3
 staticfiles/
