@@ -6,7 +6,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-dev-key-please-change-in-production')
 DEBUG = config('DJANGO_DEBUG', default='True') == 'True'
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1,.vercel.app').split(',')
+ALLOWED_HOSTS = config(
+    'ALLOWED_HOSTS',
+    default='localhost,127.0.0.1,.vercel.app,rojexlabs.site,www.rojexlabs.site'
+).split(',')
+
+CSRF_TRUSTED_ORIGINS = config(
+    'CSRF_TRUSTED_ORIGINS',
+    default='https://rojexlabs.site,https://www.rojexlabs.site,https://*.vercel.app'
+).split(',')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
