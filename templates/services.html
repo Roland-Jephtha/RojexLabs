@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static icons %}
+
+{% block title %}Services | ROJEX Labs Technologies{% endblock %}
+{% block meta_description %}Everything ROJEX Labs Technologies builds: corporate websites, e-commerce, AI solutions, business automation, mobile apps, cloud & APIs, and lead generation & sales automation.{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     PAGE HERO
+     ============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(37,99,235,0.12) 1px, transparent 1px);background-size:32px 32px;pointer-events:none;"></div>
+  <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+    <div class="sec-tag rv" style="justify-content:center;">What We Build</div>
+    <h1 class="rv d1" style="font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:20px;">
+      Everything You Need <span class="grad">to Thrive Digitally.</span>
+    </h1>
+    <p class="sec-sub mx-auto rv d2">
+      From your first website to a fully automated sales pipeline, one team, engineered end to end.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES: expanded
+     ============================================================ -->
+<section style="padding:60px 0 100px;background:var(--navy);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <div class="card rv" style="padding:36px;overflow:hidden;">
+        <div style="margin:-36px -36px 20px;border-radius:20px 20px 0 0;overflow:hidden;">
+          <img src="{% static 'photos/photo_websites.jpg' %}" alt="Designer reviewing a website layout" style="width:100%;height:180px;object-fit:cover;display:block;">
+        </div>
+        <div class="icon-box mb-4" style="background:rgba(37,99,235,0.12);color:#60A5FA;">{% icon 'globe' 'icon-lg' %}</div>
+        <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">Corporate Websites</h3>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;">Fast, conversion-optimised websites built for SEO, performance, and brand credibility, whether that's a five-page brochure site or a fifty-page corporate presence with a full content management system.</p>
+        <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Mobile-responsive, accessible design</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Technical SEO baked in from day one</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> CMS so your team can update content yourselves</li>
+        </ul>
+        <a href="{% url 'contact' %}?service=website" style="font-size:13px;font-weight:600;color:var(--blue-b);text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d1" style="padding:36px;overflow:hidden;">
+        <div style="margin:-36px -36px 20px;border-radius:20px 20px 0 0;overflow:hidden;">
+          <img src="{% static 'photos/photo_ecommerce.jpg' %}" alt="Packing an online store order" style="width:100%;height:180px;object-fit:cover;display:block;">
+        </div>
+        <div class="icon-box mb-4" style="background:rgba(0,200,150,0.12);color:#00C896;">{% icon 'cart' 'icon-lg' %}</div>
+        <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">E-Commerce</h3>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;">Full online stores with global payment gateways, inventory management, and analytics, built to convert browsers into buyers, not just look good.</p>
+        <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Secure checkout with global payment providers</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Inventory, shipping, and order management</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Conversion analytics and abandoned-cart recovery</li>
+        </ul>
+        <a href="{% url 'contact' %}?service=ecommerce" style="font-size:13px;font-weight:600;color:var(--green);text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d2" style="padding:36px;overflow:hidden;">
+        <div style="margin:-36px -36px 20px;border-radius:20px 20px 0 0;overflow:hidden;">
+          <img src="{% static 'photos/photo_ai.jpg' %}" alt="Working with an AI chatbot interface" style="width:100%;height:180px;object-fit:cover;display:block;">
+        </div>
+        <div class="icon-box mb-4" style="background:rgba(245,158,11,0.12);color:#F59E0B;">{% icon 'cpu' 'icon-lg' %}</div>
+        <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">AI Solutions</h3>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;">Chatbots, predictive analytics, and AI-powered automation built into your workflow. Practical AI that saves time and money, not a science project.</p>
+        <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Custom chatbots trained on your business</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Predictive analytics and reporting</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> AI features embedded directly in your product</li>
+        </ul>
+        <a href="{% url 'contact' %}?service=ai" style="font-size:13px;font-weight:600;color:#F59E0B;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d3" style="padding:36px;overflow:hidden;">
+        <div style="margin:-36px -36px 20px;border-radius:20px 20px 0 0;overflow:hidden;">
+          <img src="{% static 'photos/photo_automation.jpg' %}" alt="Reviewing an automated workflow diagram" style="width:100%;height:180px;object-fit:cover;display:block;">
+        </div>
+        <div class="icon-box mb-4" style="background:rgba(139,92,246,0.12);color:#A78BFA;">{% icon 'settings' 'icon-lg' %}</div>
+        <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">Business Automation</h3>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;">Automate invoicing, reporting, communication, and operations. Save 20+ hours a week by removing the manual work between your existing tools.</p>
+        <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Workflow automation across your existing tools</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Automated invoicing and reporting</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Internal dashboards for operations teams</li>
+        </ul>
+        <a href="{% url 'contact' %}?service=automation" style="font-size:13px;font-weight:600;color:#8B5CF6;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d4" style="padding:36px;overflow:hidden;">
+        <div style="margin:-36px -36px 20px;border-radius:20px 20px 0 0;overflow:hidden;">
+          <img src="{% static 'photos/photo_mobile.jpg' %}" alt="Using a mobile app" style="width:100%;height:180px;object-fit:cover;display:block;">
+        </div>
+        <div class="icon-box mb-4" style="background:rgba(236,72,153,0.12);color:#EC4899;">{% icon 'smartphone' 'icon-lg' %}</div>
+        <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">Mobile Apps</h3>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;">iOS and Android apps with native performance, elegant UI, and tight backend integration. One codebase, both platforms, no compromise on feel.</p>
+        <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Native-feel performance on iOS and Android</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Push notifications and offline support</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> App Store &amp; Play Store submission handled for you</li>
+        </ul>
+        <a href="{% url 'contact' %}?service=mobile" style="font-size:13px;font-weight:600;color:#EC4899;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv d5" style="padding:36px;overflow:hidden;">
+        <div style="margin:-36px -36px 20px;border-radius:20px 20px 0 0;overflow:hidden;">
+          <img src="{% static 'photos/photo_cloud.jpg' %}" alt="Working in a server room" style="width:100%;height:180px;object-fit:cover;display:block;">
+        </div>
+        <div class="icon-box mb-4" style="background:rgba(20,184,166,0.12);color:#2DD4BF;">{% icon 'cloud' 'icon-lg' %}</div>
+        <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">Cloud &amp; APIs</h3>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;">Scalable cloud infrastructure and REST APIs that power your digital products at any scale, built to handle real traffic, not just a demo.</p>
+        <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Cloud infrastructure setup and management</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> REST &amp; GraphQL API development</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Monitoring, backups, and uptime SLAs</li>
+        </ul>
+        <a href="{% url 'contact' %}?service=cloud" style="font-size:13px;font-weight:600;color:#14B8A6;text-decoration:none;">Get started →</a>
+      </div>
+
+      <div class="card rv" style="grid-column:1/-1;overflow:hidden;display:flex;flex-wrap:wrap;">
+        <div style="flex:1 1 320px;min-height:220px;">
+          <img src="{% static 'photos/photo_leadgen.jpg' %}" alt="Composing an automated email campaign" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div style="flex:2 1 400px;padding:36px;">
+          <div class="icon-box mb-4" style="background:rgba(239,68,68,0.12);color:#F87171;">{% icon 'target' 'icon-lg' %}</div>
+          <h3 style="font-weight:700;font-size:20px;margin-bottom:10px;">Lead Generation &amp; Sales Automation</h3>
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px;max-width:640px;">Landing pages, capture forms, CRM integration, and automated follow-up sequences that turn traffic into booked calls. See exactly how the pipeline works below.</p>
+          <ul style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
+            <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> High-converting landing pages</li>
+            <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> CRM integration &amp; lead scoring</li>
+            <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--t2);"><span style="color:var(--green);flex-shrink:0;">{% icon 'check' 'icon-sm' %}</span> Automated email &amp; SMS follow-up</li>
+          </ul>
+          <a href="{% url 'contact' %}?service=leadgen" style="font-size:13px;font-weight:600;color:#F87171;text-decoration:none;">Get started →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LEAD GENERATION & SALES AUTOMATION: animated pipeline
+     ============================================================ -->
+<section id="lead-automation" style="padding:100px 0;background:var(--nm);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <div class="sec-tag rv" style="justify-content:center;">See It In Action</div>
+      <h2 class="sec-h rv d1">Your Leads, Followed Up <span class="grad">Automatically.</span></h2>
+      <p class="sec-sub mt-4 mx-auto rv d2">We build the pipeline that turns anonymous traffic into booked calls, no manual chasing required.</p>
+    </div>
+
+    <div class="connector-group rv d1">
+      <div class="connector-track" aria-hidden="true">
+        <svg class="connector-svg" viewBox="0 0 300 20" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="leadGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#00C896"/>
+            </linearGradient>
+          </defs>
+          <path class="connector-path" d="M4 10 L296 10" fill="none" stroke="url(#leadGrad)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="connector-node" style="left:10%;"></span>
+        <span class="connector-node" style="left:30%;"></span>
+        <span class="connector-node" style="left:50%;"></span>
+        <span class="connector-node" style="left:70%;"></span>
+        <span class="connector-node" style="left:90%;"></span>
+        <span class="connector-dot"></span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div class="card" style="padding:24px;text-align:center;">
+          <div class="icon-box connector-reactive mb-4" style="background:rgba(37,99,235,0.12);color:#60A5FA;margin:0 auto 16px;animation-delay:0.6s;">{% icon 'users' 'icon' %}</div>
+          <h3 style="font-weight:700;font-size:14px;margin-bottom:6px;">Visitor Arrives</h3>
+          <p style="font-size:12px;color:var(--t2);line-height:1.6;">Traffic lands on a landing page built to convert.</p>
+        </div>
+        <div class="card" style="padding:24px;text-align:center;">
+          <div class="icon-box connector-reactive mb-4" style="background:rgba(0,200,150,0.12);color:#00C896;margin:0 auto 16px;animation-delay:1.8s;">{% icon 'mail' 'icon' %}</div>
+          <h3 style="font-weight:700;font-size:14px;margin-bottom:6px;">Lead Captured</h3>
+          <p style="font-size:12px;color:var(--t2);line-height:1.6;">A form or chatbot captures contact details instantly.</p>
+        </div>
+        <div class="card" style="padding:24px;text-align:center;">
+          <div class="icon-box connector-reactive mb-4" style="background:rgba(245,158,11,0.12);color:#F59E0B;margin:0 auto 16px;animation-delay:3s;">{% icon 'bar-chart' 'icon' %}</div>
+          <h3 style="font-weight:700;font-size:14px;margin-bottom:6px;">Qualified in Your CRM</h3>
+          <p style="font-size:12px;color:var(--t2);line-height:1.6;">The lead is scored and routed automatically.</p>
+        </div>
+        <div class="card" style="padding:24px;text-align:center;">
+          <div class="icon-box connector-reactive mb-4" style="background:rgba(139,92,246,0.12);color:#A78BFA;margin:0 auto 16px;animation-delay:4.2s;">{% icon 'message' 'icon' %}</div>
+          <h3 style="font-weight:700;font-size:14px;margin-bottom:6px;">Automated Follow-up</h3>
+          <p style="font-size:12px;color:var(--t2);line-height:1.6;">Email/SMS sequences nurture the lead without a human touch.</p>
+        </div>
+        <div class="card" style="padding:24px;text-align:center;">
+          <div class="icon-box connector-reactive mb-4" style="background:rgba(236,72,153,0.12);color:#EC4899;margin:0 auto 16px;animation-delay:5.4s;">{% icon 'calendar' 'icon' %}</div>
+          <h3 style="font-weight:700;font-size:14px;margin-bottom:6px;">Call Booked</h3>
+          <p style="font-size:12px;color:var(--t2);line-height:1.6;">A qualified lead lands directly on your calendar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 rv">
+      <a href="{% url 'contact' %}?service=leadgen" class="btn-p">Automate My Leads →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section style="padding:100px 0;background:var(--navy);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <div class="sec-tag rv" style="justify-content:center;">Testimonials</div>
+      <h2 class="sec-h rv d1">What Our Clients<br><span class="grad">Say About Us</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {% for t in testimonials %}
+      <div class="tcard rv{% if not forloop.first %} d{{ forloop.counter0 }}{% endif %}">
+        <div class="stars" style="font-size:15px;margin-bottom:14px;">{{ t.stars }}</div>
+        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">"{{ t.quote }}"</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:{{ t.avatar_bg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white;flex-shrink:0;">{{ t.initials }}</div>
+          <div>
+            <div style="font-weight:700;font-size:13px;">{{ t.name }}</div>
+            <div style="font-size:12px;color:var(--t3);">{{ t.role }}</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p style="color:var(--t3);grid-column:1/-1;text-align:center;">No testimonials yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section style="padding:80px 0;background:var(--navy);">
+  <div class="max-w-4xl mx-auto px-6 text-center rv">
+    <h2 class="sec-h" style="margin-bottom:16px;">Not Sure Which <span class="grad">Fits Your Business?</span></h2>
+    <p class="sec-sub mx-auto" style="margin-bottom:36px;">Tell us what you're trying to achieve and we'll recommend the right starting point, no pressure, no obligation.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="{% url 'contact' %}" class="btn-p">Talk to Us →</a>
+      <a href="{% url 'pricing' %}" class="btn-s">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

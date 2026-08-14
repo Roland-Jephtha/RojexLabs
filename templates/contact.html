@@ -1,24 +1,17 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
-{% block title %}Contact Us — ROJEX Labs Technologies{% endblock %}
+{% block title %}Contact Us | ROJEX Labs Technologies{% endblock %}
 {% block meta_description %}Get in touch with ROJEX Labs Technologies. Book a free consultation, send a message, or chat on WhatsApp. We'll respond within 24 hours.{% endblock %}
-
-{% block extra_head %}
-<style>
-.plan-hint { display:none; }
-.plan-hint.show { display:flex; }
-</style>
-{% endblock %}
 
 {% block content %}
 
 <!-- SUCCESS MODAL -->
 <div id="success-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(13,26,45,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;">
   <div class="glass" style="padding:52px 40px;border-radius:24px;text-align:center;max-width:440px;width:90%;margin:auto;position:relative;">
-    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#00C896,#2563EB);display:flex;align-items:center;justify-content:center;font-size:32px;color:white;margin:0 auto 24px;">✓</div>
+    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#00C896,#2563EB);display:flex;align-items:center;justify-content:center;color:white;margin:0 auto 24px;">{% icon 'check' 'icon-lg' %}</div>
     <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;margin-bottom:12px;">Message Sent!</h3>
-    <p style="font-size:15px;color:var(--t2);line-height:1.7;margin-bottom:32px;">We've received your message and our team will be in touch within 24 hours — usually much sooner.</p>
+    <p style="font-size:15px;color:var(--t2);line-height:1.7;margin-bottom:32px;">We've received your message and our team will be in touch within 24 hours, usually much sooner.</p>
     <button onclick="closeSuccessModal()" class="btn-p" style="width:100%;justify-content:center;font-size:15px;padding:14px;">Done →</button>
   </div>
 </div>
@@ -35,7 +28,7 @@
       Let's Build Something<br><span class="grad">Great Together.</span>
     </h1>
     <p class="sec-sub mx-auto rv d2">
-      Whether you have a project ready to go or just want to explore what's possible — we're happy to talk. Book a free 30-minute consultation with no obligation.
+      Whether you have a project ready to go or just want to explore what's possible, we're happy to talk. Book a free 30-minute consultation with no obligation.
     </p>
     <div class="rv d3" style="margin-top:24px;">
       <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:100px;background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.25);font-size:13px;font-weight:500;color:var(--green);">
@@ -53,46 +46,40 @@
   <div class="max-w-7xl mx-auto px-6">
     <div class="grid lg:grid-cols-2 gap-16">
 
-      <!-- LEFT — Info & Quick Links -->
+      <!-- LEFT: Info & Quick Links -->
       <div>
-        <!-- Plan hint (shown if ?plan= in URL) -->
-        <div class="plan-hint card" id="plan-hint" style="padding:16px 20px;margin-bottom:28px;align-items:center;gap:12px;border-color:rgba(37,99,235,0.3);background:rgba(37,99,235,0.06);">
-          <span style="font-size:20px;">📋</span>
-          <div><div style="font-weight:600;font-size:14px;" id="plan-hint-text">You selected a plan</div><div style="font-size:13px;color:var(--t2);">Tell us more below and we'll get back to you.</div></div>
-        </div>
-
         <div class="sec-tag rv">Contact</div>
         <h2 class="sec-h rv d1" style="margin-bottom:24px;">We're Ready<br>When You Are.</h2>
-        <p class="sec-sub rv d2" style="margin-bottom:40px;">Reach us through any of the channels below. We're real people, not bots — and we love a good conversation about technology and business growth.</p>
+        <p class="sec-sub rv d2" style="margin-bottom:40px;">Reach us through any of the channels below. We're real people, not bots, and we love a good conversation about technology and business growth.</p>
 
         <!-- Contact details -->
         <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:36px;">
           <div class="rv d3" style="display:flex;align-items:center;gap:14px;">
-            <div style="width:48px;height:48px;border-radius:14px;background:rgba(37,99,235,0.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📧</div>
+            <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;flex-shrink:0;">{% icon 'mail' 'icon' %}</div>
             <div>
               <div style="font-size:12px;color:var(--t3);margin-bottom:3px;font-weight:500;letter-spacing:0.5px;">EMAIL</div>
-              <a href="mailto:rojex@gmail.com" style="font-weight:600;font-size:15px;color:var(--t1);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--blue-b)'" onmouseout="this.style.color='var(--t1)'">rojex@gmail.com</a>
+              <a href="mailto:hello@rojexlabs.com" style="font-weight:600;font-size:15px;color:var(--t1);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--blue-b)'" onmouseout="this.style.color='var(--t1)'">hello@rojexlabs.com</a>
             </div>
           </div>
           <div class="rv d4" style="display:flex;align-items:center;gap:14px;">
-            <div style="width:48px;height:48px;border-radius:14px;background:rgba(0,200,150,0.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📞</div>
+            <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;flex-shrink:0;">{% icon 'phone' 'icon' %}</div>
             <div>
-              <div style="font-size:12px;color:var(--t3);margin-bottom:3px;font-weight:500;letter-spacing:0.5px;">PHONE / WHATSAPP</div>
-              <a href="tel:+2348140576399" style="font-weight:600;font-size:15px;color:var(--t1);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--t1)'">0814 057 6399</a>
+              <div style="font-size:12px;color:var(--t3);margin-bottom:3px;font-weight:500;letter-spacing:0.5px;">WHATSAPP</div>
+              <a href="tel:+2348140576399" style="font-weight:600;font-size:15px;color:var(--t1);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--t1)'">+234 814 057 6399</a>
             </div>
           </div>
           <div class="rv d5" style="display:flex;align-items:center;gap:14px;">
-            <div style="width:48px;height:48px;border-radius:14px;background:rgba(139,92,246,0.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📍</div>
+            <div class="icon-box" style="background:rgba(139,92,246,0.12);color:#A78BFA;flex-shrink:0;">{% icon 'map-pin' 'icon' %}</div>
             <div>
               <div style="font-size:12px;color:var(--t3);margin-bottom:3px;font-weight:500;letter-spacing:0.5px;">LOCATION</div>
-              <span style="font-weight:600;font-size:15px;">Nigeria — Serving Africa &amp; Beyond</span>
+              <span style="font-weight:600;font-size:15px;">Remote-First, Serving Clients Worldwide</span>
             </div>
           </div>
           <div class="rv d5" style="display:flex;align-items:center;gap:14px;">
-            <div style="width:48px;height:48px;border-radius:14px;background:rgba(245,158,11,0.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🕐</div>
+            <div class="icon-box" style="background:rgba(245,158,11,0.12);color:#F59E0B;flex-shrink:0;">{% icon 'clock' 'icon' %}</div>
             <div>
-              <div style="font-size:12px;color:var(--t3);margin-bottom:3px;font-weight:500;letter-spacing:0.5px;">BUSINESS HOURS</div>
-              <span style="font-weight:600;font-size:15px;">Mon – Fri, 8am – 6pm WAT</span>
+              <div style="font-size:12px;color:var(--t3);margin-bottom:3px;font-weight:500;letter-spacing:0.5px;">RESPONSE TIME</div>
+              <span style="font-weight:600;font-size:15px;">Within 24 hours, every day</span>
             </div>
           </div>
         </div>
@@ -106,11 +93,11 @@
         </div>
       </div>
 
-      <!-- RIGHT — Contact Form -->
+      <!-- RIGHT: Contact Form -->
       <div class="rv-r">
         <div class="card" style="padding:40px;">
           <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:6px;">Send Us a Message</h3>
-          <p style="font-size:14px;color:var(--t2);margin-bottom:32px;">Fill in the form and we'll get back to you within 24 hours — usually much sooner.</p>
+          <p style="font-size:14px;color:var(--t2);margin-bottom:32px;">Fill in the form and we'll get back to you within 24 hours, usually much sooner.</p>
 
           <form id="contact-form" novalidate>
             {% csrf_token %}
@@ -132,7 +119,7 @@
 
             <div style="margin-bottom:16px;">
               <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--t2);">Phone / WhatsApp</label>
-              <input class="finput" type="tel" name="phone" placeholder="+234 800 000 0000">
+              <input class="finput" type="tel" name="phone" placeholder="+1 555 000 0000">
             </div>
 
             <div style="margin-bottom:16px;">
@@ -149,6 +136,8 @@
                 <option value="mobile">Mobile App</option>
                 <option value="ai">AI Solution</option>
                 <option value="automation">Business Automation</option>
+                <option value="cloud">Cloud &amp; APIs</option>
+                <option value="leadgen">Lead Generation &amp; Sales Automation</option>
                 <option value="custom">Custom Software</option>
                 <option value="consulting">Consulting / Strategy</option>
                 <option value="unsure">Not sure yet</option>
@@ -159,11 +148,11 @@
               <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--t2);">Approximate Budget</label>
               <select class="finput" name="budget" style="appearance:none;">
                 <option value="">Select a budget range…</option>
-                <option>Under ₦150,000</option>
-                <option>₦150,000 – ₦400,000</option>
-                <option>₦400,000 – ₦1,000,000</option>
-                <option>₦1,000,000 – ₦5,000,000</option>
-                <option>₦5,000,000+</option>
+                <option>Under $2,000</option>
+                <option>$2,000 – $10,000</option>
+                <option>$10,000 – $30,000</option>
+                <option>$30,000 – $100,000</option>
+                <option>$100,000+</option>
                 <option>Not sure yet</option>
               </select>
             </div>
@@ -214,7 +203,7 @@
       <div class="card rv d2" style="padding:28px;text-align:center;">
         <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#00C896);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:white;margin:0 auto 16px;">3</div>
         <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Custom Proposal</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;">We send you a detailed proposal with scope, timeline, and pricing — tailored to exactly what you need.</p>
+        <p style="font-size:13px;color:var(--t2);line-height:1.65;">We send you a detailed proposal with scope, timeline, and pricing, tailored to exactly what you need.</p>
       </div>
       <div class="card rv d3" style="padding:28px;text-align:center;">
         <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#00C896);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:white;margin:0 auto 16px;">4</div>
@@ -233,26 +222,13 @@ function closeSuccessModal() {
   document.getElementById('success-modal').style.display = 'none';
 }
 
-// Read ?plan= URL param and pre-select service + show hint
+// Pre-select the service dropdown if arriving with ?service= (e.g. from a specific service card link)
 (function () {
-  const params = new URLSearchParams(window.location.search);
-  const plan   = params.get('plan');
-  if (!plan) return;
-
-  const hint = document.getElementById('plan-hint');
-  const text = document.getElementById('plan-hint-text');
-  const sel  = document.getElementById('service-select');
-
-  const planMap = {
-    starter:    { label: 'Starter Plan selected (₦150k)', service: 'website' },
-    business:   { label: 'Business Plan selected (₦400k)', service: 'ecommerce' },
-    enterprise: { label: 'Enterprise Plan selected (Custom)', service: 'custom' },
-  };
-
-  if (planMap[plan]) {
-    hint.classList.add('show');
-    text.textContent = planMap[plan].label;
-    sel.value = planMap[plan].service;
+  const params  = new URLSearchParams(window.location.search);
+  const service = params.get('service');
+  const sel     = document.getElementById('service-select');
+  if (service && sel && [...sel.options].some(o => o.value === service)) {
+    sel.value = service;
   }
 })();
 </script>

@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     } catch (err) {
       errDiv.style.display = 'block';
-      errDiv.textContent   = 'Network error — please check your connection and try again.';
+      errDiv.textContent   = 'Network error. Please check your connection and try again.';
     } finally {
       btn.disabled    = false;
       btn.textContent = 'Send Message →';

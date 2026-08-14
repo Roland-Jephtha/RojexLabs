@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% load icons %}
 {% block content %}
 
 <!-- ============================================================
      HERO
      ============================================================ -->
 <section id="hero">
+  <canvas id="hero-canvas"></canvas>
 
   <div class="hero-content max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
     <div class="max-w-3xl">
@@ -20,8 +22,17 @@
 
       <!-- Sub -->
       <p class="hero-sub mt-6 rv d2">
-        ROJEX Labs Technologies is a software engineering company helping Nigerian businesses grow through premium websites, AI, automation, and custom digital products.
+        ROJEX Labs Technologies is a software engineering company helping growing businesses worldwide through premium websites, AI, automation, and custom digital products.
       </p>
+
+      <!-- Service breadth -->
+      <div class="flex flex-wrap gap-2 mt-6 rv d2">
+        <span class="hero-badge">Web Apps</span>
+        <span class="hero-badge">Mobile Apps</span>
+        <span class="hero-badge">AI &amp; Automation</span>
+        <span class="hero-badge">Cloud &amp; APIs</span>
+        <span class="hero-badge">Lead Generation</span>
+      </div>
 
       <!-- CTAs -->
       <div class="flex flex-wrap gap-4 mt-10 rv d3">
@@ -76,123 +87,73 @@
 </section>
 
 <!-- ============================================================
-     SERVICES
+     HOW WE WORK: zigzag steps with a geometry-driven connector
      ============================================================ -->
-<section id="services" style="padding:100px 0;background:var(--nm);">
-  <div class="max-w-7xl mx-auto px-6">
+<section id="process" style="padding:100px 0;background:var(--nm);">
+  <div class="max-w-6xl mx-auto px-6">
 
-    <div class="text-center max-w-xl mx-auto mb-12">
-      <div class="sec-tag rv" style="justify-content:center;">Services</div>
-      <h2 class="sec-h rv d1">Everything You Need<br>to <span class="grad">Thrive Digitally</span></h2>
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <div class="sec-tag rv" style="justify-content:center;">Our Process</div>
+      <h2 class="sec-h rv d1">How We Turn Ideas<br>Into <span class="grad">Shipped Software</span></h2>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-      <div class="card rv" style="padding:28px;">
-        <div class="icon-box mb-4" style="background:rgba(37,99,235,0.12);">🌐</div>
-        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Corporate Websites</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Fast, conversion-optimised websites built for SEO, performance, and brand credibility.</p>
-        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:var(--blue-b);text-decoration:none;">Get started →</a>
-      </div>
-
-      <div class="card rv d1" style="padding:28px;">
-        <div class="icon-box mb-4" style="background:rgba(0,200,150,0.12);">🛒</div>
-        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">E-Commerce</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Full online stores with Paystack / Flutterwave, inventory management, and analytics.</p>
-        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:var(--green);text-decoration:none;">Get started →</a>
-      </div>
-
-      <div class="card rv d2" style="padding:28px;">
-        <div class="icon-box mb-4" style="background:rgba(245,158,11,0.12);">🤖</div>
-        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">AI Solutions</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Chatbots, predictive analytics, and AI-powered automation built into your workflow.</p>
-        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#F59E0B;text-decoration:none;">Get started →</a>
-      </div>
-
-      <div class="card rv d3" style="padding:28px;">
-        <div class="icon-box mb-4" style="background:rgba(139,92,246,0.12);">⚙️</div>
-        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Business Automation</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Automate invoicing, reporting, communication, and operations — save 20+ hours a week.</p>
-        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#8B5CF6;text-decoration:none;">Get started →</a>
-      </div>
-
-      <div class="card rv d4" style="padding:28px;">
-        <div class="icon-box mb-4" style="background:rgba(236,72,153,0.12);">📱</div>
-        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Mobile Apps</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">iOS and Android apps with native performance, elegant UI, and tight backend integration.</p>
-        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#EC4899;text-decoration:none;">Get started →</a>
-      </div>
-
-      <div class="card rv d5" style="padding:28px;">
-        <div class="icon-box mb-4" style="background:rgba(20,184,166,0.12);">☁️</div>
-        <h3 style="font-weight:700;font-size:15px;margin-bottom:8px;">Cloud &amp; APIs</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px;">Scalable cloud infrastructure and REST APIs that power your digital products at any scale.</p>
-        <a href="{% url 'contact' %}" style="font-size:13px;font-weight:600;color:#14B8A6;text-decoration:none;">Get started →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     STATS STRIP
-     ============================================================ -->
-<section style="padding:60px 0;background:var(--navy);border-top:1px solid var(--nb);border-bottom:1px solid var(--nb);">
-  <div class="max-w-5xl mx-auto px-6">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center rv">
-      <div>
-        <div class="stat-n grad counter" data-target="50" data-suffix="+">0</div>
-        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Projects Delivered</div>
-      </div>
-      <div>
-        <div class="stat-n grad counter" data-target="98" data-suffix="%">0</div>
-        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Client Satisfaction</div>
-      </div>
-      <div>
-        <div class="stat-n grad counter" data-target="5" data-suffix="+">0</div>
-        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Years Experience</div>
-      </div>
-      <div>
-        <div class="stat-n grad counter" data-target="10" data-suffix="+">0</div>
-        <div style="font-size:13px;color:var(--t2);margin-top:6px;">Industries Served</div>
+    <div class="rv mb-16" style="border-radius:20px;overflow:hidden;border:1px solid var(--nb);position:relative;">
+      <img src="{% static 'photos/photo_home_process.jpg' %}" alt="The ROJEX Labs Technologies team planning a project on a whiteboard" style="width:100%;height:420px;object-fit:cover;display:block;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg, rgba(13,26,45,0.7) 0%, transparent 45%);"></div>
+      <div class="glass" style="position:absolute;left:24px;bottom:24px;border-radius:14px;padding:14px 22px;">
+        <div style="font-size:12px;color:var(--t3);">Behind Every Launch</div>
+        <div style="font-weight:600;font-size:15px;">Real People, Real Process</div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ============================================================
-     TESTIMONIALS
-     ============================================================ -->
-<section style="padding:100px 0;background:var(--nm);">
-  <div class="max-w-7xl mx-auto px-6">
+    <div class="zigzag-track" id="zigzag-track">
+      <svg class="zigzag-svg" id="zigzag-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="zigzagGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="100%" stop-color="#00C896"/>
+          </linearGradient>
+        </defs>
+        <path class="zigzag-path" id="zigzag-path" fill="none" stroke="url(#zigzagGrad)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="zigzag-dot" id="zigzag-dot"></span>
 
-    <div class="text-center max-w-xl mx-auto mb-12">
-      <div class="sec-tag rv" style="justify-content:center;">Testimonials</div>
-      <h2 class="sec-h rv d1">What Our Clients<br><span class="grad">Say About Us</span></h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      {% for t in testimonials %}
-      <div class="tcard rv{% if not forloop.first %} d{{ forloop.counter0 }}{% endif %}">
-        <div class="stars" style="font-size:15px;margin-bottom:14px;">{{ t.stars }}</div>
-        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">"{{ t.quote }}"</p>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:{{ t.avatar_bg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white;flex-shrink:0;">{{ t.initials }}</div>
-          <div>
-            <div style="font-weight:700;font-size:13px;">{{ t.name }}</div>
-            <div style="font-size:12px;color:var(--t3);">{{ t.role }}</div>
-          </div>
+      <div class="grid lg:grid-cols-2 gap-10 items-center" style="margin-bottom:64px;">
+        <div class="rv order-2 lg:order-1">
+          <div class="icon-box mb-4" style="background:rgba(37,99,235,0.12);color:#2563EB;">{% icon 'compass' 'icon' %}</div>
+          <div class="step-num">01</div>
+          <h3 style="font-weight:700;font-size:20px;margin:10px 0;">Discovery &amp; Strategy</h3>
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;max-width:420px;">We map your business goals, users, and competitors, then translate that into a clear technical plan covering architecture, stack, and timeline before a single line of code is written.</p>
+        </div>
+        <div class="rv d1 order-1 lg:order-2 flex justify-center lg:justify-end" id="zigzag-node-1">
+          {% include "partials/mockup_wireframe.html" %}
         </div>
       </div>
-      {% empty %}
-      <p style="color:var(--t3);grid-column:1/-1;text-align:center;">No testimonials yet.</p>
-      {% endfor %}
-    </div>
 
-    <div class="text-center mt-10 rv">
-      <a href="{% url 'portfolio' %}" class="btn-s">See All Our Work →</a>
-    </div>
+      <div class="grid lg:grid-cols-2 gap-10 items-center" style="margin-bottom:64px;">
+        <div class="rv flex justify-center lg:justify-start" id="zigzag-node-2">
+          {% include "partials/mockup_design.html" %}
+        </div>
+        <div class="rv d1">
+          <div class="icon-box mb-4" style="background:rgba(0,200,150,0.12);color:#00C896;">{% icon 'layout' 'icon' %}</div>
+          <div class="step-num">02</div>
+          <h3 style="font-weight:700;font-size:20px;margin:10px 0;">Design &amp; Build</h3>
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;max-width:420px;">Interactive prototypes first, then clean and maintainable code, built in weekly increments with regular check-ins, so you always know exactly what's shipping next.</p>
+        </div>
+      </div>
 
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="rv order-2 lg:order-1">
+          <div class="icon-box mb-4" style="background:rgba(245,158,11,0.12);color:#F59E0B;">{% icon 'workflow' 'icon' %}</div>
+          <div class="step-num">03</div>
+          <h3 style="font-weight:700;font-size:20px;margin:10px 0;">Launch &amp; Scale</h3>
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;max-width:420px;">Thorough QA, a smooth deployment, and ongoing support after launch, including monitoring, updates, and feature additions as your product and business grow.</p>
+        </div>
+        <div class="rv d1 order-1 lg:order-2 flex justify-center lg:justify-end" id="zigzag-node-3">
+          {% include "partials/mockup_deploy.html" %}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -202,10 +163,10 @@
 <section style="padding:80px 0;background:var(--navy);">
   <div class="max-w-4xl mx-auto px-6 text-center rv">
     <h2 class="sec-h" style="margin-bottom:16px;">Ready to <span class="grad">Get Started?</span></h2>
-    <p class="sec-sub mx-auto" style="margin-bottom:36px;">Book a free 30-minute consultation. No commitment, no pressure — just an honest conversation about growing your business.</p>
+    <p class="sec-sub mx-auto" style="margin-bottom:36px;">Book a free 30-minute consultation. No commitment, no pressure, just an honest conversation about growing your business.</p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="{% url 'contact' %}" class="btn-p">Book a Free Consultation →</a>
-      <a href="{% url 'pricing' %}" class="btn-s">View Pricing</a>
+      <a href="{% url 'services' %}" class="btn-s">See Our Services</a>
     </div>
   </div>
 </section>

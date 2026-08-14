@@ -51,6 +51,16 @@ class Portfolio(models.Model):
         return dict(self.CATEGORY_CHOICES).get(self.category, self.category)
 
     @property
+    def category_icon(self):
+        icons = {
+            'website':   'layout',
+            'ecommerce': 'cart',
+            'app':       'smartphone',
+            'software':  'cpu',
+        }
+        return icons.get(self.category, 'layout')
+
+    @property
     def badge_style(self):
         styles = {
             'website':   'background:rgba(37,99,235,0.15);color:#60A5FA;',
@@ -66,7 +76,7 @@ class PricingPlan(models.Model):
 
     name          = models.CharField(max_length=100)
     name_color    = models.CharField(max_length=60, default='var(--t3)')
-    price_main    = models.CharField(max_length=30, help_text='e.g. ₦150 or Custom')
+    price_main    = models.CharField(max_length=30, help_text='e.g. $1 or Custom')
     price_suffix  = models.CharField(max_length=10, blank=True, help_text='e.g. k (leave blank for Custom)')
     price_note    = models.CharField(max_length=200)
     badge_label   = models.CharField(max_length=100)

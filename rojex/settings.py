@@ -130,5 +130,6 @@ LOGGING = {
 }
 
 # ── Telegram Bot ──────────────────────────────────────────────
-TG_TOKEN   = config('TG_TOKEN',   default='')
-TG_CHAT_ID = config('TG_CHAT_ID', default='')
+TG_TOKEN    = config('TG_TOKEN',    default='')
+TG_CHAT_ID  = config('TG_CHAT_ID',  default='')
+TG_TOPIC_ID = config('TG_TOPIC_ID', default='')

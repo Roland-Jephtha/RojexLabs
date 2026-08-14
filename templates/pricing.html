@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
-{% block title %}Pricing — ROJEX Labs Technologies{% endblock %}
-{% block meta_description %}Transparent, straightforward pricing for every stage of your business. Starter, Business, and Enterprise software engineering packages from ROJEX Labs Technologies.{% endblock %}
+{% block title %}Pricing | ROJEX Labs Technologies{% endblock %}
+{% block meta_description %}How pricing works at ROJEX Labs Technologies: fixed-price projects and ongoing retainers, scoped and quoted individually. No hidden fees, ever.{% endblock %}
 
 {% block content %}
 
@@ -15,147 +15,81 @@
   <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
     <div class="sec-tag rv" style="justify-content:center;">Pricing</div>
     <h1 class="rv d1" style="font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:20px;">
-      Transparent Pricing.<br><span class="grad">No Surprises.</span>
+      Every Project Is <span class="grad">Scoped &amp; Quoted</span> Individually.
     </h1>
     <p class="sec-sub mx-auto rv d2">
-      Straightforward plans for every stage of your business. All prices in Nigerian Naira. No hidden fees. Ever.
+      We don't force your project into a fixed tier that half-fits. Tell us what you're building, and we'll come back with a clear, honest quote. No hidden fees, no surprises later.
     </p>
-    <div class="flex flex-wrap justify-center gap-6 mt-10 rv d3">
-      <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);">
-        <span style="color:#00C896;">✓</span> Free consultation included
+    <div class="rv d3" style="margin-top:24px;">
+      <a href="{% url 'contact' %}" class="btn-p">Get a Free Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW PRICING WORKS
+     ============================================================ -->
+<section style="padding:100px 0;background:var(--navy);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="sec-tag rv" style="justify-content:center;">How It Works</div>
+      <h2 class="sec-h rv d1">Two Ways We Work Together</h2>
+      <p class="sec-sub mt-4 mx-auto rv d2">Whichever fits your project, the process is the same: we scope it properly before we quote it.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div class="card rv" style="padding:44px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(37,99,235,0.06);pointer-events:none;"></div>
+        <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;margin-bottom:24px;">{% icon 'target' 'icon-lg' %}</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-b);margin-bottom:12px;">Fixed-Price Projects</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;line-height:1.3;margin-bottom:16px;">One clear price, agreed before we start.</h3>
+        <p style="font-size:15px;color:var(--t2);line-height:1.75;">Best for a defined scope, like a new website, an app, or a specific automation. We map the requirements, agree the deliverables, and quote a single price with a fixed delivery timeline. You know exactly what you're paying and when it ships.</p>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);">
-        <span style="color:#00C896;">✓</span> No long-term contracts
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);">
-        <span style="color:#00C896;">✓</span> NDA available on request
+      <div class="card rv d2" style="padding:44px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(0,200,150,0.06);pointer-events:none;"></div>
+        <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;margin-bottom:24px;">{% icon 'workflow' 'icon-lg' %}</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Ongoing Retainer</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;line-height:1.3;margin-bottom:16px;">A monthly partnership for continuous work.</h3>
+        <p style="font-size:15px;color:var(--t2);line-height:1.75;">Best for ongoing product development, maintenance, or a steady stream of feature work. A predictable monthly rate for a set amount of engineering time. Scale it up or down as your roadmap changes.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     PRICING CARDS
+     WHAT'S ALWAYS INCLUDED
      ============================================================ -->
-<section style="padding:60px 0 120px;background:var(--navy);">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="grid lg:grid-cols-3 gap-8 items-stretch">
-
-      {% for plan in plans %}
-      <div class="price-card rv{% if plan.is_featured %} price-feat{% endif %}" style="position:relative;{% if not plan.is_featured %}transition-delay:{{ forloop.counter0 }}00ms;{% endif %}">
-        {% if plan.is_featured %}
-        <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#2563EB,#00C896);color:white;font-size:12px;font-weight:700;padding:6px 22px;border-radius:100px;white-space:nowrap;letter-spacing:0.5px;">MOST POPULAR</div>
-        {% endif %}
-
-        <div style="font-size:13px;font-weight:600;color:{{ plan.name_color }};letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">{{ plan.name }}</div>
-
-        <div class="price-num{% if plan.is_featured %} grad{% endif %}" style="margin-bottom:6px;">
-          {{ plan.price_main }}{% if plan.price_suffix %}<span style="font-size:1.5rem;">{{ plan.price_suffix }}</span>{% endif %}
-        </div>
-        <div style="font-size:13px;color:var(--t3);margin-bottom:8px;">{{ plan.price_note }}</div>
-
-        <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:100px;background:{{ plan.badge_bg }};border:1px solid {{ plan.badge_border }};font-size:12px;font-weight:600;color:{{ plan.badge_color }};margin-bottom:28px;">{{ plan.badge_label }}</div>
-
-        <div style="width:100%;height:1px;background:{% if plan.is_featured %}rgba(37,99,235,0.3){% else %}var(--nb){% endif %};margin-bottom:28px;"></div>
-
-        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:36px;">
-          {% for feature in plan.features %}
-          {% if feature.included %}
-          <div style="font-size:14px;display:flex;align-items:center;gap:10px;"><span class="check">✓</span> {{ feature.text }}</div>
-          {% else %}
-          <div style="font-size:14px;display:flex;align-items:center;gap:10px;color:var(--t3);">✗ {{ feature.text }}</div>
-          {% endif %}
-          {% endfor %}
-        </div>
-
-        <a href="{% url 'contact' %}?plan={{ plan.cta_param }}" class="{% if plan.cta_style == 'primary' %}btn-p{% else %}btn-s{% endif %}" style="width:100%;justify-content:center;">{{ plan.cta_label }}</a>
-        {% if plan.delivery_note %}<p style="font-size:12px;color:var(--t3);text-align:center;margin-top:12px;">{{ plan.delivery_note }}</p>{% endif %}
+<section style="padding:100px 0;background:var(--nm);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="sec-tag rv" style="justify-content:center;">Every Engagement</div>
+      <h2 class="sec-h rv d1">What's Always Included</h2>
+      <p class="sec-sub mt-4 mx-auto rv d2">Regardless of which model fits your project, every engagement includes the same standards.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card rv" style="padding:28px;display:flex;gap:16px;align-items:flex-start;">
+        <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;flex-shrink:0;">{% icon 'users' 'icon' %}</div>
+        <div><h3 style="font-weight:700;font-size:15px;margin-bottom:6px;">Senior Engineers Only</h3><p style="font-size:13px;color:var(--t2);line-height:1.65;">No junior hand-offs. Every project is built by experienced engineers from day one.</p></div>
       </div>
-      {% endfor %}
-
-    </div>
-
-    <div class="text-center mt-12 rv" style="transition-delay:0.3s;">
-      <p style="font-size:14px;color:var(--t3);">All projects include: free consultation · NDA on request · post-launch bug fixes · 50% / 50% payment split</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     COMPARISON TABLE
-     ============================================================ -->
-<section style="padding:80px 0;background:var(--nm);">
-  <div class="max-w-5xl mx-auto px-6">
-    <div class="text-center mb-12 rv">
-      <h2 class="sec-h" style="margin-bottom:8px;">Compare <span class="grad">All Features</span></h2>
-    </div>
-    <div class="rv" style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;font-size:14px;">
-        <thead>
-          <tr>
-            <th style="padding:16px;text-align:left;color:var(--t2);font-weight:600;border-bottom:1px solid var(--nb);">Feature</th>
-            {% for plan in plans %}
-            <th style="padding:16px;text-align:center;color:{{ plan.name_color }};font-weight:700;border-bottom:1px solid var(--nb);">{{ plan.name }}</th>
-            {% endfor %}
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid var(--nb);">
-            <td style="padding:14px 16px;color:var(--t2);">Website pages</td>
-            <td style="padding:14px;text-align:center;">Up to 5</td>
-            <td style="padding:14px;text-align:center;">Up to 15</td>
-            <td style="padding:14px;text-align:center;">Unlimited</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);background:var(--nl);">
-            <td style="padding:14px 16px;color:var(--t2);">E-commerce</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓ 100 products</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓ Unlimited</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);">
-            <td style="padding:14px 16px;color:var(--t2);">CMS (self-edit content)</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);background:var(--nl);">
-            <td style="padding:14px 16px;color:var(--t2);">Payment integration</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);">
-            <td style="padding:14px 16px;color:var(--t2);">Mobile app</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);background:var(--nl);">
-            <td style="padding:14px 16px;color:var(--t2);">AI integration</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);">
-            <td style="padding:14px 16px;color:var(--t2);">SEO optimisation</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--nb);background:var(--nl);">
-            <td style="padding:14px 16px;color:var(--t2);">Post-launch support</td>
-            <td style="padding:14px;text-align:center;">30 days</td>
-            <td style="padding:14px;text-align:center;">90 days</td>
-            <td style="padding:14px;text-align:center;">24/7 SLA</td>
-          </tr>
-          <tr>
-            <td style="padding:14px 16px;color:var(--t2);">Dedicated manager</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--t3);">—</td>
-            <td style="padding:14px;text-align:center;color:var(--green);">✓</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="card rv d1" style="padding:28px;display:flex;gap:16px;align-items:flex-start;">
+        <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;flex-shrink:0;">{% icon 'calendar' 'icon' %}</div>
+        <div><h3 style="font-weight:700;font-size:15px;margin-bottom:6px;">Fixed Timelines</h3><p style="font-size:13px;color:var(--t2);line-height:1.65;">A detailed schedule before work begins, and we hold ourselves to it.</p></div>
+      </div>
+      <div class="card rv d2" style="padding:28px;display:flex;gap:16px;align-items:flex-start;">
+        <div class="icon-box" style="background:rgba(245,158,11,0.12);color:#F59E0B;flex-shrink:0;">{% icon 'message' 'icon' %}</div>
+        <div><h3 style="font-weight:700;font-size:15px;margin-bottom:6px;">No Hidden Fees</h3><p style="font-size:13px;color:var(--t2);line-height:1.65;">Your quote breaks down exactly what you're paying for and why, nothing added later.</p></div>
+      </div>
+      <div class="card rv d3" style="padding:28px;display:flex;gap:16px;align-items:flex-start;">
+        <div class="icon-box" style="background:rgba(139,92,246,0.12);color:#A78BFA;flex-shrink:0;">{% icon 'shield' 'icon' %}</div>
+        <div><h3 style="font-weight:700;font-size:15px;margin-bottom:6px;">Post-Launch Support</h3><p style="font-size:13px;color:var(--t2);line-height:1.65;">A support window included after every launch, plus optional ongoing maintenance.</p></div>
+      </div>
+      <div class="card rv d4" style="padding:28px;display:flex;gap:16px;align-items:flex-start;">
+        <div class="icon-box" style="background:rgba(236,72,153,0.12);color:#EC4899;flex-shrink:0;">{% icon 'bar-chart' 'icon' %}</div>
+        <div><h3 style="font-weight:700;font-size:15px;margin-bottom:6px;">Regular Progress Updates</h3><p style="font-size:13px;color:var(--t2);line-height:1.65;">You see build updates throughout, not just at the end. No black-box development.</p></div>
+      </div>
+      <div class="card rv d5" style="padding:28px;display:flex;gap:16px;align-items:flex-start;">
+        <div class="icon-box" style="background:rgba(20,184,166,0.12);color:#2DD4BF;flex-shrink:0;">{% icon 'lock' 'icon' %}</div>
+        <div><h3 style="font-weight:700;font-size:15px;margin-bottom:6px;">You Own Everything</h3><p style="font-size:13px;color:var(--t2);line-height:1.65;">Full source code and IP ownership, no vendor lock-in, ever.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -164,75 +98,29 @@
      FAQ
      ============================================================ -->
 <section style="padding:100px 0;background:var(--navy);">
-  <div class="max-w-4xl mx-auto px-6">
-    <div class="text-center mb-16">
-      <div class="sec-tag rv" style="justify-content:center;">FAQ</div>
-      <h2 class="sec-h rv d1">Common Questions<br>About <span class="grad">Pricing &amp; Projects</span></h2>
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="sec-tag rv" style="justify-content:center;">Questions</div>
+      <h2 class="sec-h rv d1">Common Pricing Questions</h2>
     </div>
     <div class="rv d2">
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>How long does it take to build a website?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">Starter websites: 2–3 weeks. Business packages: 4–6 weeks. Enterprise projects are scoped individually — typically 8–16 weeks depending on complexity. We provide a detailed timeline before any work begins, and you can hold us to it.</p>
-        </div>
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>How much does a typical project cost?</span>
+        <span class="faq-icon">+</span>
       </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Do you offer payment plans?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">Yes. We structure payments as 50% upfront to commence work and 50% on completion and approval. For larger enterprise projects, we arrange milestone-based payments. We accept bank transfers, Paystack, and Flutterwave.</p>
-        </div>
+      <div class="faq-a"><p style="font-size:14px;color:var(--t2);line-height:1.75;padding-bottom:20px;">It depends entirely on scope. A marketing website and a custom multi-tenant SaaS platform aren't the same project. We give every prospective client a free scoping call and a written quote before any commitment, so you know the number before you decide anything.</p></div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Do you require full payment upfront?</span>
+        <span class="faq-icon">+</span>
       </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>What's included in post-launch support?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">During your support period (30 or 90 days), we fix any bugs found post-launch, make minor content adjustments, and handle security patches at no extra cost. After the support period, we offer monthly maintenance packages covering updates, backups, monitoring, and minor changes.</p>
-        </div>
+      <div class="faq-a"><p style="font-size:14px;color:var(--t2);line-height:1.75;padding-bottom:20px;">No. Fixed-price projects are typically split into milestone payments tied to delivery stages. Retainers are billed monthly. We'll agree the exact structure with you before work begins.</p></div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Can I switch from a fixed-price project to a retainer later?</span>
+        <span class="faq-icon">+</span>
       </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Will I be able to update the website myself?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">Absolutely. Business and Enterprise packages include a CMS that makes it simple to update text, images, products, and blog posts without touching any code. We also include a training session so your team can manage the site independently.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Do you handle hosting and domain registration?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">Yes. We can handle domain registration, SSL certificates, and hosting setup completely. Or we can work with your existing providers — whichever you prefer. We recommend reliable cloud hosting with 99.9% uptime guarantees and will set everything up for you.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Can you redesign my existing website?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">Yes — redesigns are a large part of our work. We audit your current site, identify performance and conversion issues, then build a new version that's faster, more modern, and better for business — while carefully preserving your existing SEO rankings.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>What if my needs don't fit any of these packages?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a">
-          <p style="padding:16px 0 24px;font-size:15px;color:var(--t2);line-height:1.75;">Contact us and we'll build a custom quote around exactly what you need — nothing more, nothing less. These packages cover 90% of projects, but we regularly scope bespoke solutions for clients with unique requirements.</p>
-        </div>
-      </div>
+      <div class="faq-a"><p style="font-size:14px;color:var(--t2);line-height:1.75;padding-bottom:20px;">Very common. Many clients start with a fixed-price build and move to a retainer for ongoing feature work and support once the initial product is live.</p></div>
     </div>
   </div>
 </section>
@@ -242,11 +130,11 @@
      ============================================================ -->
 <section style="padding:80px 0;background:var(--nm);">
   <div class="max-w-4xl mx-auto px-6 text-center rv">
-    <h2 class="sec-h" style="margin-bottom:16px;">Not Sure Which Plan?<br><span class="grad">Let's Talk.</span></h2>
-    <p class="sec-sub mx-auto" style="margin-bottom:36px;">Book a free 30-minute consultation. We'll listen to your needs and recommend exactly what fits — with complete honesty, no sales pressure.</p>
+    <h2 class="sec-h" style="margin-bottom:16px;">Ready to Get <span class="grad">a Real Number?</span></h2>
+    <p class="sec-sub mx-auto" style="margin-bottom:36px;">Tell us about your project and we'll come back with a clear, honest quote, usually within 24 hours.</p>
     <div class="flex flex-wrap justify-center gap-4">
-      <a href="{% url 'contact' %}" class="btn-p">Book a Free Consultation →</a>
-      <a href="{% url 'about' %}"   class="btn-s">Learn About Us</a>
+      <a href="{% url 'contact' %}" class="btn-p">Get a Free Quote →</a>
+      <a href="{% url 'portfolio' %}" class="btn-s">See Our Work</a>
     </div>
   </div>
 </section>

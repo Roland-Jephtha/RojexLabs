@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static icons %}
 
-{% block title %}About Us — ROJEX Labs Technologies{% endblock %}
-{% block meta_description %}Learn about ROJEX Labs Technologies — our story, mission, vision, and the values that drive us to engineer the future of business in Africa.{% endblock %}
+{% block title %}About Us | ROJEX Labs Technologies{% endblock %}
+{% block meta_description %}Learn about ROJEX Labs Technologies, our story, mission, vision, and the values that drive us to engineer the future of business, worldwide.{% endblock %}
 
 {% block content %}
 
@@ -15,10 +15,10 @@
   <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
     <div class="sec-tag rv" style="justify-content:center;">Our Story</div>
     <h1 class="rv d1" style="font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:20px;">
-      Built to Engineer<br><span class="grad">Africa's Digital Future.</span>
+      Engineering <span class="grad">What's Next</span><br>For Businesses Worldwide.
     </h1>
     <p class="sec-sub mx-auto rv d2">
-      We're not just another web agency. We're a software engineering company with a vision to become one of Africa's most trusted technology partners.
+      We're not just another web agency. We're a software engineering company with a vision to become one of the world's most trusted technology partners.
     </p>
   </div>
 </section>
@@ -33,34 +33,37 @@
         <div class="sec-tag rv">Who We Are</div>
         <h2 class="sec-h rv d1">A Software Engineering<br>Company at Heart.</h2>
         <p class="sec-sub mt-6 rv d2">
-          ROJEX Labs Technologies was founded with one clear mission: to give every business across Nigeria and Africa access to the same quality of software engineering that powers global technology companies — at a price and scale that makes sense for where we are.
+          ROJEX Labs Technologies was founded with one clear mission: give every growing business access to the same quality of software engineering that powers global technology companies, at a price and scale that actually makes sense for a team that's scaling, not slowing down.
         </p>
         <p class="sec-sub mt-4 rv d3">
-          We start with websites because that's where most businesses begin their digital journey. But we're built for far more — AI, automation, enterprise software, and digital products. We grow with you, not away from you.
+          We start with websites because that's where most businesses begin their digital journey, but we're built for far more: AI, automation, enterprise software, and digital products. We grow with you, not away from you.
         </p>
         <p class="sec-sub mt-4 rv d4">
-          Our team combines deep software engineering expertise with an intimate understanding of the Nigerian and African business landscape. We don't just copy global trends — we adapt, innovate, and build for context.
+          Our team combines deep software engineering expertise with a real understanding of how growing businesses actually operate. We don't just copy trends. We adapt, innovate, and build for context, wherever our clients are.
         </p>
       </div>
       <div class="rv-r">
+        <div style="border-radius:20px;overflow:hidden;border:1px solid var(--nb);margin-bottom:20px;">
+          <img src="{% static 'photos/photo_about_team.jpg' %}" alt="The ROJEX Labs Technologies team" style="width:100%;height:280px;object-fit:cover;display:block;" loading="lazy">
+        </div>
         <div class="grid grid-cols-2 gap-4">
           <div class="card" style="padding:28px;">
-            <div style="font-size:28px;margin-bottom:12px;">📅</div>
+            <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;margin-bottom:12px;">{% icon 'calendar' 'icon' %}</div>
             <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;line-height:1;" class="grad">2020</div>
             <div style="font-size:14px;color:var(--t2);margin-top:6px;">Year Founded</div>
           </div>
           <div class="card" style="padding:28px;margin-top:32px;">
-            <div style="font-size:28px;margin-bottom:12px;">🌍</div>
+            <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;margin-bottom:12px;">{% icon 'globe' 'icon' %}</div>
             <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;line-height:1;" class="grad">10+</div>
             <div style="font-size:14px;color:var(--t2);margin-top:6px;">Industries Served</div>
           </div>
           <div class="card" style="padding:28px;">
-            <div style="font-size:28px;margin-bottom:12px;">👥</div>
+            <div class="icon-box" style="background:rgba(139,92,246,0.12);color:#A78BFA;margin-bottom:12px;">{% icon 'users' 'icon' %}</div>
             <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;line-height:1;" class="grad">50+</div>
             <div style="font-size:14px;color:var(--t2);margin-top:6px;">Happy Clients</div>
           </div>
           <div class="card" style="padding:28px;margin-top:32px;">
-            <div style="font-size:28px;margin-bottom:12px;">🏆</div>
+            <div class="icon-box" style="background:rgba(245,158,11,0.12);color:#F59E0B;margin-bottom:12px;">{% icon 'award' 'icon' %}</div>
             <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;line-height:1;" class="grad">98%</div>
             <div style="font-size:14px;color:var(--t2);margin-top:6px;">Satisfaction Rate</div>
           </div>
@@ -82,17 +85,17 @@
     <div class="grid lg:grid-cols-2 gap-8">
       <div class="card rv" style="padding:48px;position:relative;overflow:hidden;">
         <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(37,99,235,0.06);pointer-events:none;"></div>
-        <div style="width:56px;height:56px;border-radius:16px;background:rgba(37,99,235,0.12);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:24px;">🎯</div>
+        <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;margin-bottom:24px;">{% icon 'target' 'icon-lg' %}</div>
         <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-b);margin-bottom:12px;">Our Mission</div>
         <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;line-height:1.3;margin-bottom:16px;">Deliver world-class software engineering to every business, regardless of size.</h3>
-        <p style="font-size:15px;color:var(--t2);line-height:1.75;">We believe that a small business in Lagos deserves the same quality of digital product as a Fortune 500 company. Our mission is to democratise access to premium software engineering — making it affordable, accessible, and impactful for Nigerian and African businesses.</p>
+        <p style="font-size:15px;color:var(--t2);line-height:1.75;">We believe a small business deserves the same quality of digital product as a Fortune 500 company. Our mission is to make premium software engineering affordable, accessible, and impactful for growing businesses everywhere.</p>
       </div>
       <div class="card rv d2" style="padding:48px;position:relative;overflow:hidden;">
         <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(0,200,150,0.06);pointer-events:none;"></div>
-        <div style="width:56px;height:56px;border-radius:16px;background:rgba(0,200,150,0.12);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:24px;">🔭</div>
+        <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;margin-bottom:24px;">{% icon 'compass' 'icon-lg' %}</div>
         <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Our Vision</div>
-        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;line-height:1.3;margin-bottom:16px;">Become one of Africa's most trusted technology engineering firms by 2030.</h3>
-        <p style="font-size:15px;color:var(--t2);line-height:1.75;">We see a future where African businesses lead digitally — not just on the continent but globally. ROJEX Labs is building the engineering foundation that will power that transformation. From websites today to AI systems, cloud platforms, and enterprise software tomorrow.</p>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;line-height:1.3;margin-bottom:16px;">Become one of the world's most trusted technology engineering firms by 2030.</h3>
+        <p style="font-size:15px;color:var(--t2);line-height:1.75;">We see a future where ambitious businesses lead digitally, powered by engineering that scales with them. ROJEX Labs is building the foundation for that transformation, from websites today to AI systems, cloud platforms, and enterprise software tomorrow.</p>
       </div>
     </div>
   </div>
@@ -110,44 +113,44 @@
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
       <div class="card rv" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">⚡</div>
+        <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;margin:0 auto 16px;">{% icon 'zap' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Speed &amp; Precision</h3>
         <p style="font-size:13px;color:var(--t2);line-height:1.7;">We ship fast without sacrificing quality. Every line of code is intentional. Deadlines are commitments, not suggestions.</p>
       </div>
       <div class="card rv d1" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">🔒</div>
+        <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;margin:0 auto 16px;">{% icon 'lock' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Security First</h3>
         <p style="font-size:13px;color:var(--t2);line-height:1.7;">Security is never an afterthought. It's built in from architecture to deployment across every project we touch.</p>
       </div>
       <div class="card rv d2" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">🤝</div>
+        <div class="icon-box" style="background:rgba(245,158,11,0.12);color:#F59E0B;margin:0 auto 16px;">{% icon 'handshake' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Long-term Partnership</h3>
         <p style="font-size:13px;color:var(--t2);line-height:1.7;">We're not here for a one-time project. We're here to be your technology partner for the long run. Your growth is our success.</p>
       </div>
       <div class="card rv d3" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">🌍</div>
-        <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Africa-Rooted</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.7;">We understand local context, local payment systems, and local challenges — while delivering world-class engineering standards.</p>
+        <div class="icon-box" style="background:rgba(139,92,246,0.12);color:#A78BFA;margin:0 auto 16px;">{% icon 'monitor' 'icon' %}</div>
+        <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Remote-First, Always On</h3>
+        <p style="font-size:13px;color:var(--t2);line-height:1.7;">We work async across timezones, communicate clearly, and stay reachable, wherever you and your team are based.</p>
       </div>
       <div class="card rv" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">💡</div>
+        <div class="icon-box" style="background:rgba(236,72,153,0.12);color:#EC4899;margin:0 auto 16px;">{% icon 'lightbulb' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Continuous Innovation</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.7;">The tech landscape evolves daily. We stay ahead — adopting modern tools, frameworks, and methodologies so our clients always get the best.</p>
+        <p style="font-size:13px;color:var(--t2);line-height:1.7;">The tech landscape evolves daily, so we stay ahead, adopting modern tools, frameworks, and methodologies so our clients always get the best.</p>
       </div>
       <div class="card rv d1" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">📊</div>
+        <div class="icon-box" style="background:rgba(20,184,166,0.12);color:#2DD4BF;margin:0 auto 16px;">{% icon 'bar-chart' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Results-Driven</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.7;">We measure what matters — conversions, traffic, revenue, and user engagement. Beautiful design that doesn't convert is just art.</p>
+        <p style="font-size:13px;color:var(--t2);line-height:1.7;">We measure what matters: conversions, traffic, revenue, and user engagement. Beautiful design that doesn't convert is just art.</p>
       </div>
       <div class="card rv d2" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">🗣️</div>
+        <div class="icon-box" style="background:rgba(37,99,235,0.12);color:#60A5FA;margin:0 auto 16px;">{% icon 'message' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Radical Transparency</h3>
         <p style="font-size:13px;color:var(--t2);line-height:1.7;">No hidden fees. No jargon to confuse you. Clear timelines, clear communication, clear pricing. You always know exactly where you stand.</p>
       </div>
       <div class="card rv d3" style="padding:32px;text-align:center;">
-        <div style="font-size:36px;margin-bottom:16px;">🏅</div>
+        <div class="icon-box" style="background:rgba(0,200,150,0.12);color:#00C896;margin:0 auto 16px;">{% icon 'award' 'icon' %}</div>
         <h3 style="font-weight:700;font-size:16px;margin-bottom:10px;">Excellence Always</h3>
-        <p style="font-size:13px;color:var(--t2);line-height:1.7;">We hold ourselves to the highest standards because our clients are trusting us with something that matters — their business's digital future.</p>
+        <p style="font-size:13px;color:var(--t2);line-height:1.7;">We hold ourselves to the highest standards because our clients are trusting us with something that matters: their business's digital future.</p>
       </div>
     </div>
   </div>
@@ -161,20 +164,20 @@
     <div class="text-center max-w-2xl mx-auto mb-16">
       <div class="sec-tag rv" style="justify-content:center;">Our Process</div>
       <h2 class="sec-h rv d1">How We Turn Ideas<br>Into <span class="grad">Digital Reality</span></h2>
-      <p class="sec-sub mt-4 mx-auto rv d2">A proven 6-step engineering process that delivers consistently great results — every single time.</p>
+      <p class="sec-sub mt-4 mx-auto rv d2">A proven 6-step engineering process that delivers consistently great results, every single time.</p>
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div class="card rv" style="padding:32px;">
         <div class="step-num">01</div>
         <div style="width:48px;height:2px;background:linear-gradient(90deg,#2563EB,#00C896);margin:16px 0;"></div>
         <h3 style="font-weight:700;font-size:18px;margin-bottom:10px;">Discovery</h3>
-        <p style="font-size:14px;color:var(--t2);line-height:1.7;">We deep-dive into your business, goals, competitors, and target audience. We ask the questions no one else does — and we listen.</p>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;">We deep-dive into your business, goals, competitors, and target audience. We ask the questions no one else does, and we actually listen.</p>
       </div>
       <div class="card rv d1" style="padding:32px;">
         <div class="step-num">02</div>
         <div style="width:48px;height:2px;background:linear-gradient(90deg,#2563EB,#00C896);margin:16px 0;"></div>
         <h3 style="font-weight:700;font-size:18px;margin-bottom:10px;">Strategy</h3>
-        <p style="font-size:14px;color:var(--t2);line-height:1.7;">We map out architecture, technology stack, and user journeys. Every decision is backed by data and business logic — nothing arbitrary.</p>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;">We map out architecture, technology stack, and user journeys. Every decision is backed by data and business logic, nothing arbitrary.</p>
       </div>
       <div class="card rv d2" style="padding:32px;">
         <div class="step-num">03</div>
@@ -198,8 +201,39 @@
         <div class="step-num">06</div>
         <div style="width:48px;height:2px;background:linear-gradient(90deg,#2563EB,#00C896);margin:16px 0;"></div>
         <h3 style="font-weight:700;font-size:18px;margin-bottom:10px;">Support</h3>
-        <p style="font-size:14px;color:var(--t2);line-height:1.7;">Ongoing maintenance, security updates, analytics reviews, and feature additions. We're your long-term technology partner — not a one-time vendor.</p>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7;">Ongoing maintenance, security updates, analytics reviews, and feature additions. We're your long-term technology partner, not a one-time vendor.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section style="padding:100px 0;background:var(--navy);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <div class="sec-tag rv" style="justify-content:center;">Testimonials</div>
+      <h2 class="sec-h rv d1">What Our Clients<br><span class="grad">Say About Us</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {% for t in testimonials %}
+      <div class="tcard rv{% if not forloop.first %} d{{ forloop.counter0 }}{% endif %}">
+        <div class="stars" style="font-size:15px;margin-bottom:14px;">{{ t.stars }}</div>
+        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">"{{ t.quote }}"</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:{{ t.avatar_bg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white;flex-shrink:0;">{{ t.initials }}</div>
+          <div>
+            <div style="font-weight:700;font-size:13px;">{{ t.name }}</div>
+            <div style="font-size:12px;color:var(--t3);">{{ t.role }}</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p style="color:var(--t3);grid-column:1/-1;text-align:center;">No testimonials yet.</p>
+      {% endfor %}
     </div>
   </div>
 </section>

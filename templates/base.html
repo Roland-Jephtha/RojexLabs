@@ -1,13 +1,13 @@
-{% load static %}
+{% load static icons %}
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}ROJEX Labs Technologies — Engineering the Future of Business{% endblock %}</title>
+<title>{% block title %}ROJEX Labs Technologies | Engineering the Future of Business{% endblock %}</title>
 <meta name="description" content="{% block meta_description %}ROJEX Labs Technologies helps businesses grow through software engineering, AI, automation, and digital innovation.{% endblock %}">
-<meta name="keywords" content="software engineering Nigeria, web development Lagos, AI solutions Nigeria, business automation, ROJEX Labs">
-<meta property="og:title" content="{% block og_title %}ROJEX Labs Technologies — Engineering the Future of Business{% endblock %}">
+<meta name="keywords" content="software engineering, web development, AI solutions, business automation, lead generation automation, ROJEX Labs">
+<meta property="og:title" content="{% block og_title %}ROJEX Labs Technologies | Engineering the Future of Business{% endblock %}">
 <meta property="og:description" content="{% block og_description %}Premium software engineering company helping businesses grow through websites, AI, automation, and digital innovation.{% endblock %}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0D1A2D">
@@ -33,34 +33,45 @@
 <nav id="nav">
   <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
     <a href="{% url 'home' %}">
-      <img src="{% static 'rojex_dark.png' %}" alt="ROJEX Labs Technologies" style="height:36px;object-fit:contain;" data-logo data-logo-dark="{% static 'rojex_dark.png' %}" data-logo-light="{% static 'rojex_light.png' %}">
+      <img src="{% static 'rojex_dark.png' %}" alt="ROJEX Labs Technologies" style="height:46px;object-fit:contain;" data-logo data-logo-dark="{% static 'rojex_dark.png' %}" data-logo-light="{% static 'rojex_light.png' %}">
     </a>
     <div class="hidden lg:flex items-center gap-8">
       <a href="{% url 'home' %}"      class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
       <a href="{% url 'about' %}"     class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
-      <a href="{% url 'home' %}#services" class="nav-link">Services</a>
+      <a href="{% url 'services' %}" class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}">Services</a>
       <a href="{% url 'portfolio' %}" class="nav-link {% if request.resolver_match.url_name == 'portfolio' %}active{% endif %}">Portfolio</a>
       <a href="{% url 'pricing' %}"   class="nav-link {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}">Pricing</a>
       <a href="{% url 'contact' %}"   class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
     </div>
     <div class="flex items-center gap-3">
-      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <span class="theme-icon-moon">{% icon 'moon' 'icon icon-sm' %}</span>
+        <span class="theme-icon-sun" style="display:none;">{% icon 'sun' 'icon icon-sm' %}</span>
+      </button>
       <a href="{% url 'contact' %}" class="btn-p hidden lg:inline-flex" style="padding:10px 22px;font-size:14px;">Book a Call →</a>
-      <button class="lg:hidden theme-btn" id="menu-btn" aria-label="Menu" style="font-size:20px;">☰</button>
+      <button class="lg:hidden theme-btn" id="menu-btn" aria-label="Menu">
+        <span class="menu-icon-open">{% icon 'menu' 'icon icon-sm' %}</span>
+        <span class="menu-icon-close" style="display:none;">{% icon 'x' 'icon icon-sm' %}</span>
+      </button>
     </div>
   </div>
 </nav>
 
-<!-- MOBILE MENU -->
+<!-- MOBILE MENU: off-canvas side drawer -->
+<div id="mmenu-backdrop"></div>
 <div id="mmenu">
-  <div class="flex flex-col gap-4">
-    <a href="{% url 'home' %}"      class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Home</a>
-    <a href="{% url 'about' %}"     class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">About</a>
-    <a href="{% url 'home' %}#services" class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Services</a>
-    <a href="{% url 'portfolio' %}" class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Portfolio</a>
-    <a href="{% url 'pricing' %}"   class="nav-link text-base py-2 border-b" style="border-color:var(--nb);">Pricing</a>
-    <a href="{% url 'contact' %}"   class="nav-link text-base py-2">Contact</a>
-    <a href="{% url 'contact' %}"   class="btn-p mt-2 justify-center">Book a Free Consultation →</a>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--nb);">
+    <img src="{% static 'rojex_dark.png' %}" alt="ROJEX Labs Technologies" style="height:28px;object-fit:contain;" data-logo data-logo-dark="{% static 'rojex_dark.png' %}" data-logo-light="{% static 'rojex_light.png' %}">
+    <button class="theme-btn" id="menu-close-btn" aria-label="Close menu">{% icon 'x' 'icon icon-sm' %}</button>
+  </div>
+  <div class="flex flex-col gap-1" style="padding:20px 24px;">
+    <a href="{% url 'home' %}"      class="nav-link text-base py-3 border-b" style="border-color:var(--nb);">Home</a>
+    <a href="{% url 'about' %}"     class="nav-link text-base py-3 border-b" style="border-color:var(--nb);">About</a>
+    <a href="{% url 'services' %}" class="nav-link text-base py-3 border-b" style="border-color:var(--nb);">Services</a>
+    <a href="{% url 'portfolio' %}" class="nav-link text-base py-3 border-b" style="border-color:var(--nb);">Portfolio</a>
+    <a href="{% url 'pricing' %}"   class="nav-link text-base py-3 border-b" style="border-color:var(--nb);">Pricing</a>
+    <a href="{% url 'contact' %}"   class="nav-link text-base py-3">Contact</a>
+    <a href="{% url 'contact' %}"   class="btn-p mt-4 justify-center">Book a Free Consultation →</a>
   </div>
 </div>
 
@@ -72,12 +83,12 @@
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16">
       <div class="lg:col-span-1">
         <img src="{% static 'rojex_dark.png' %}" alt="ROJEX Labs Technologies" style="height:40px;object-fit:contain;margin-bottom:16px;" data-logo data-logo-dark="{% static 'rojex_dark.png' %}" data-logo-light="{% static 'rojex_light.png' %}">
-        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">Engineering the Future of Business. Premium software solutions for SMEs, corporates, and government across Nigeria and Africa.</p>
+        <p style="font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:20px;">Software engineering, AI, and automation for growing businesses and enterprises worldwide.</p>
         <div style="display:flex;gap:10px;">
-          <a href="#" class="social-btn">𝕏</a>
-          <a href="#" class="social-btn">in</a>
-          <a href="#" class="social-btn">IG</a>
-          <a href="#" class="social-btn">FB</a>
+          <a href="#" class="social-btn" aria-label="X (Twitter)">{% icon 'social-x' 'icon icon-sm' %}</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">{% icon 'social-linkedin' 'icon icon-sm' %}</a>
+          <a href="#" class="social-btn" aria-label="Instagram">{% icon 'social-instagram' 'icon icon-sm' %}</a>
+          <a href="#" class="social-btn" aria-label="Facebook">{% icon 'social-facebook' 'icon icon-sm' %}</a>
         </div>
       </div>
       <div>
@@ -90,11 +101,11 @@
       </div>
       <div>
         <h4 style="font-weight:700;font-size:14px;margin-bottom:20px;">Services</h4>
-        <a href="{% url 'home' %}#services" class="foot-link">Corporate Websites</a>
-        <a href="{% url 'home' %}#services" class="foot-link">E-Commerce</a>
-        <a href="{% url 'home' %}#services" class="foot-link">Mobile Apps</a>
-        <a href="{% url 'home' %}#services" class="foot-link">AI Solutions</a>
-        <a href="{% url 'home' %}#services" class="foot-link">Business Automation</a>
+        <a href="{% url 'services' %}" class="foot-link">Corporate Websites</a>
+        <a href="{% url 'services' %}" class="foot-link">E-Commerce</a>
+        <a href="{% url 'services' %}" class="foot-link">Mobile Apps</a>
+        <a href="{% url 'services' %}" class="foot-link">AI Solutions</a>
+        <a href="{% url 'services' %}" class="foot-link">Lead Generation</a>
       </div>
       <div>
         <h4 style="font-weight:700;font-size:14px;margin-bottom:20px;">Stay Updated</h4>

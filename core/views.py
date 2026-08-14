@@ -15,14 +15,23 @@ from .models import Portfolio, PricingPlan, ContactSubmission, Testimonial
 class HomeView(TemplateView):
     template_name = 'index.html'
 
+
+class AboutView(TemplateView):
+    template_name = 'about.html'
+
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['testimonials'] = Testimonial.objects.filter(is_live=True)
         return ctx
 
 
-class AboutView(TemplateView):
-    template_name = 'about.html'
+class ServicesView(TemplateView):
+    template_name = 'services.html'
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['testimonials'] = Testimonial.objects.filter(is_live=True)
+        return ctx
 
 
 class PricingView(TemplateView):
@@ -47,14 +56,16 @@ class PortfolioView(TemplateView):
         qs = Portfolio.objects.filter(is_live=True)
         if cat != 'all':
             qs = qs.filter(category=cat)
-        ctx['projects']   = qs
-        ctx['active_cat'] = cat
+        ctx['projects']     = qs
+        ctx['active_cat']   = cat
+        ctx['testimonials'] = Testimonial.objects.filter(is_live=True)
         return ctx
 
 
 def _send_telegram(sub):
-    token   = settings.TG_TOKEN
-    chat_id = settings.TG_CHAT_ID
+    token    = settings.TG_TOKEN
+    chat_id  = settings.TG_CHAT_ID
+    topic_id = settings.TG_TOPIC_ID
     if not token or not chat_id:
         logger.warning('TG_TOKEN or TG_CHAT_ID not set — Telegram notification skipped')
         return False
@@ -75,10 +86,14 @@ def _send_telegram(sub):
         '🌐 Source: Website Contact Form',
     ])
 
+    payload = {'chat_id': chat_id, 'text': text}
+    if topic_id:
+        payload['message_thread_id'] = topic_id
+
     try:
         resp = requests.post(
             f'https://api.telegram.org/bot{token}/sendMessage',
-            json={'chat_id': chat_id, 'text': text},
+            json=payload,
             timeout=10,
         )
         result = resp.json()
